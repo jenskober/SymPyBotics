@@ -8,6 +8,7 @@ from .dynamics import Dynamics
 from .symcode import Subexprs, code_to_func
 from ._compatibility_ import exec_
 
+
 def _fprint(x):
     print(x)
     sys.stdout.flush()
@@ -40,7 +41,7 @@ class RobotDynCode(object):
         if verbose:
             p = _fprint
         else:
-            p = lambda x: None
+            def p(x): return None
 
         self.rbtdef = rbtdef
         self.dof = rbtdef.dof
